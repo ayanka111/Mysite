@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна Ветрова — Танцор и хореограф-постановщик</title>
+    <meta name="description" content="Профессиональный танцор и хореограф-постановщик с 10-летним опытом. Постановка номеров, обучение, шоу-программы.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c9a96e;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+            --gray: #666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(26,26,26,0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            { font-size: 28px; color: var(--primary); font-family: 'Playfair Display', serif; }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s forwards 1.1s;
+        }
+        
+        .btn:hover {
+            background: #b8935a;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201,169,110,0.4);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .about {
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 3px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .about-img {
+            text-align: center;
+        }
+        
+        .about-img img {
+            max-width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .skills {
+            background: white;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .skill-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 15px;
+            background: var(--light);
+            transition: transform 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-15px);
+        }
+        
+        .skill-card i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Portfolio */
+        .portfolio {
+            background: var(--light);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+        
+        .portfolio-item:hover .overlay {
+            transform: translateY(0);
+        }
+        
+        /* Contact */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-10px);
+        }
+        
+        form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        input, textarea {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        /* Анимации */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Анна Ветрова</div>
+                <div class="nav-links">
+                    <a href="#about">Обо мне</a>
+                    <a href="#skills">Услуги</a>
+                    <a href="#portfolio">Портфолио</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Анна Ветрова</h1>
+                <p>Профессиональный танцор и хореограф-постановщик<br>с 10-летним опытом</p>
+                <a href="#contact" class="btn">Заказать постановку</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Меня зовут Анна Ветрова. Я — профессиональный танцор и хореограф-постановщик с более чем 10-летним опытом в индустрии танца.</p>
+                    <p>Работала с известными артистами, ставила номера для телевизионных шоу, концертов, клипов и театральных постановок. Мои работы отмечены наградами на международных фестивалях современного и эстрадного танца.</p>
+                    <p>Я создаю уникальные хореографические решения под ваш проект: от сольных номеров до масштабных шоу-программ.</p>
+                    <p><strong>Образование:</strong> Академия Русского балета имени А.Я. Вагановой, факультет современной хореографии</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1518199263291-9bc1dc8b15c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Анна Ветрова">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills/Services -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Услуги</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Постановка номеров</h3>
+                    <p>Индивидуальные и групповые танцевальные номера любой сложности и стилистики</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Клипы и шоу</h3>
+                    <p>Хореография для музыкальных клипов, концертных программ, телевизионных проектов</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Обучение</h3>
+                    <p>Индивидуальные и групповые занятия по современному, контемпорари, джаз-фанку</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Портфолио</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Постановка 1">
+                    <div class="overlay">
+                        <h3>Шоу «Огонь»</h3>
+                        <p>Современная постановка для церемонии открытия фестиваля</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1516301240537-252685044b76?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Постановка 2">
+                    <div class="overlay">
+                        <h3>Клип «Танцуй»</h3>
+                        <p>Хореография для артиста лейбла Black Star</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1532637298df74e01784af?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Постановка 3">
+                    <div class="overlay">
+                        <h3>Театральная постановка</h3>
+                        <p>Танцевальные сцены мюзикла «Голоса города»</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Связаться со мной</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Готова к новым проектам!</h3>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> anna.vetrova.dance@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, Россия</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <form id="contactForm">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Телефон">
+                    <textarea placeholder="Расскажите о вашем проекте..." required></textarea>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Анна Ветрова. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Отправка формы (демо)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваша заявка отправлена. Скоро свяжусь с вами :)');
+            this.reset();
+        });
+
+        // Анимация появления при скролле
+        const observerOptions = {
+            threshold:  threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .portfolio-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
